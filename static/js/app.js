@@ -69,37 +69,43 @@ els.analyzeBtn.addEventListener('click', async () => {
 // Render the results
 function renderResults(data, company) {
   const a = data.analysis;
+  const hasScores = a.models_available && a.success_score != null;
+  const scoreCard = document.querySelector('.score-card');
 
-  // Score
-  els.category.textContent = a.category;
-  animateNumber(els.scoreValue, 0, Math.round(a.success_score), 1200);
-  setTimeout(() => {
-    els.scoreFill.style.width = a.success_score + '%';
-  }, 100);
+  // Category
+  els.category.textContent = a.category || 'General complaint';
 
-  // Pill color based on score
-  if (a.success_score >= 60) {
-    els.scorePill.textContent = 'Strong case';
-    els.scorePill.className = 'gauge-pill gauge-pill-success';
-  } else if (a.success_score >= 35) {
-    els.scorePill.textContent = 'Moderate odds';
-    els.scorePill.className = 'gauge-pill';
-    els.scorePill.style.background = 'rgba(245,158,11,0.15)';
-    els.scorePill.style.color = '#f59e0b';
-    els.scorePill.style.border = '1px solid rgba(245,158,11,0.3)';
+  if (hasScores) {
+    scoreCard.style.display = '';
+    animateNumber(els.scoreValue, 0, Math.round(a.success_score), 1200);
+    setTimeout(() => {
+      els.scoreFill.style.width = a.success_score + '%';
+    }, 100);
+
+    if (a.success_score >= 60) {
+      els.scorePill.textContent = 'Strong case';
+      els.scorePill.className = 'gauge-pill gauge-pill-success';
+    } else if (a.success_score >= 35) {
+      els.scorePill.textContent = 'Moderate odds';
+      els.scorePill.className = 'gauge-pill';
+      els.scorePill.style.background = 'rgba(245,158,11,0.15)';
+      els.scorePill.style.color = '#f59e0b';
+      els.scorePill.style.border = '1px solid rgba(245,158,11,0.3)';
+    } else {
+      els.scorePill.textContent = 'Tough case';
+      els.scorePill.className = 'gauge-pill';
+      els.scorePill.style.background = 'rgba(239,68,68,0.15)';
+      els.scorePill.style.color = '#ef4444';
+      els.scorePill.style.border = '1px solid rgba(239,68,68,0.3)';
+    }
+
+    const ob = a.outcome_breakdown;
+    els.probMonetary.textContent = (ob.monetary_relief || 0).toFixed(1) + '%';
+    els.probNonMonetary.textContent = (ob.non_monetary_relief || 0).toFixed(1) + '%';
+    els.probNoRelief.textContent = (ob.no_relief || 0).toFixed(1) + '%';
   } else {
-    els.scorePill.textContent = 'Tough case';
-    els.scorePill.className = 'gauge-pill';
-    els.scorePill.style.background = 'rgba(239,68,68,0.15)';
-    els.scorePill.style.color = '#ef4444';
-    els.scorePill.style.border = '1px solid rgba(239,68,68,0.3)';
+    scoreCard.style.display = 'none';
   }
-
-  // Outcome breakdown
-  const ob = a.outcome_breakdown;
-  els.probMonetary.textContent = (ob.monetary_relief || 0).toFixed(1) + '%';
-  els.probNonMonetary.textContent = (ob.non_monetary_relief || 0).toFixed(1) + '%';
-  els.probNoRelief.textContent = (ob.no_relief || 0).toFixed(1) + '%';
 
   // Company info
   if (a.company_info) {
@@ -148,7 +154,13 @@ function renderResults(data, company) {
     </div>
   `;
 
-  // Patterns
+  // Patterns — hide when no model data
+  const patternsCard = document.querySelector('.patterns-card');
+  if (!a.keywords_present.length && !a.keywords_suggested.length) {
+    patternsCard.style.display = 'none';
+  } else {
+    patternsCard.style.display = '';
+  }
   els.patternsPresent.innerHTML = a.keywords_present.length
     ? a.keywords_present.map(k => `
         <div class="pattern-item">
