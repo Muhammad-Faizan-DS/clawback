@@ -1,0 +1,64 @@
+{
+  "data": {
+    "source": "CFPB Consumer Complaint Database",
+    "total_rows": "~2.9M narratives available",
+    "sample_size": 99759,
+    "split": "80/20 stratified, random_state=42",
+    "test_size": 19952
+  },
+  "category_classification": {
+    "task": "Predict complaint product category from narrative text",
+    "classes": 14,
+    "baseline": {
+      "strategy": "majority_class (Credit reporting = 57.8% of test set)",
+      "accuracy": 0.578,
+      "f1_weighted": 0.212
+    },
+    "trained": {
+      "model": "TF-IDF (5000 features, 1-2 ngrams) + Logistic Regression (max_iter=1000)",
+      "accuracy": 0.788,
+      "f1_weighted": 0.78
+    },
+    "lift_accuracy": 0.21,
+    "lift_f1": 0.568,
+    "notes": [
+      "Strong categories: Credit reporting (0.87 F1), Money transfer (0.83 F1), Mortgage (0.81 F1)",
+      "Weak categories: Debt/credit management (0.00 F1, only 31 samples), Payday loan (0.00 F1, 34 samples)",
+      "Small categories hurt macro-average but weighted F1 is 0.78"
+    ]
+  },
+  "outcome_prediction": {
+    "task": "Predict complaint resolution outcome (monetary relief / non-monetary / no relief)",
+    "classes": 3,
+    "class_distribution": {
+      "no_relief": "61.0% (12170/19952)",
+      "non_monetary_relief": "37.1% (7411/19952)",
+      "monetary_relief": "1.9% (371/19952)"
+    },
+    "baseline": {
+      "strategy": "majority_class (no_relief = 61.0% of test set)",
+      "accuracy": 0.61,
+      "f1_weighted": 0.232
+    },
+    "trained": {
+      "model": "TF-IDF (3000 features, 1-2 ngrams) + 4 engineered features + Logistic Regression (balanced, max_iter=1000)",
+      "accuracy": 0.534,
+      "f1_weighted": 0.54
+    },
+    "lift_accuracy": -0.076,
+    "lift_f1": 0.308,
+    "notes": [
+      "Accuracy is BELOW baseline because class_weight='balanced' sacrifices majority-class accuracy to surface the rare monetary_relief class",
+      "monetary_relief recall = 0.84 (finds 84% of monetary relief cases) vs baseline recall = 0.0",
+      "This is the correct tradeoff for the use case: users want to know IF their complaint might get monetary relief",
+      "Weighted F1 (0.54) substantially beats baseline F1 (0.23) because all classes contribute",
+      "Feature alignment fix: word_count now computed from cleaned text, matching training"
+    ]
+  },
+  "evaluation_script": "evaluate_models.py (requires CFPB CSV in data/ to re-run)",
+  "recommendations": [
+    "Category model is production-ready for its use case (portfolio demo)",
+    "Outcome model accuracy vs baseline needs context: the recall/F1 lift justifies the accuracy tradeoff",
+    "Future work: try a stratified DummyClassifier baseline, or a simple keyword-only model, as an intermediate comparison"
+  ]
+}
