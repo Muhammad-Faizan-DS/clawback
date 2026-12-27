@@ -84,15 +84,17 @@ def preprocess_text(text):
 # ============================================================
 # FEATURE ENGINEERING
 # ============================================================
-def extract_features(text):
-    """Extract the same engineered features used during training."""
+def extract_features(raw_text, cleaned_text):
+    """Extract the same engineered features used during training.
+    narrative_length comes from the raw text; word_count from the
+    cleaned (preprocessed) text, matching the notebook pipeline."""
     return {
-        'narrative_length': len(text),
-        'word_count': len(text.split()),
-        'has_dollar_amount': 1 if re.search(r'\$\d+', text) else 0,
+        'narrative_length': len(raw_text),
+        'word_count': len(cleaned_text.split()) if cleaned_text else 0,
+        'has_dollar_amount': 1 if re.search(r'\$\d+', raw_text) else 0,
         'has_legal_terms': 1 if re.search(
             r'fcra|fdcpa|tila|respa|cfpb|attorney|lawyer|sue|lawsuit|fraud|violation',
-            text.lower()
+            raw_text.lower()
         ) else 0
     }
 
@@ -118,7 +120,7 @@ def predict_outcome(text):
 
     cleaned = preprocess_text(text)
     X_text = outcome_vectorizer.transform([cleaned])
-    features = extract_features(text)
+    features = extract_features(text, cleaned)
     X_extra = csr_matrix([[
         features['narrative_length'],
         features['word_count'],
@@ -254,13 +256,14 @@ def analyze():
         predicted_category=category,
     )
 
+    cleaned_text = preprocess_text(user_text)
     analysis = {
         'category': category,
         'category_confidence': round(category_confidence * 100, 1) if category_confidence else 0,
         'company_info': company_info,
         'keywords_present': keywords['present'],
         'keywords_suggested': keywords['suggested'],
-        'feature_analysis': extract_features(user_text),
+        'feature_analysis': extract_features(user_text, cleaned_text),
         'models_available': MODELS_LOADED,
     }
 
