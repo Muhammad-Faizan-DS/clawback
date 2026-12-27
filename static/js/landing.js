@@ -4,9 +4,9 @@
 window.addEventListener('scroll', () => {
   const nav = document.querySelector('.nav');
   if (window.scrollY > 20) {
-    nav.style.background = 'rgba(10, 10, 15, 0.85)';
+    nav.style.background = 'rgba(12, 12, 16, 0.9)';
   } else {
-    nav.style.background = 'rgba(10, 10, 15, 0.7)';
+    nav.style.background = 'rgba(12, 12, 16, 0.7)';
   }
 });
 
@@ -24,7 +24,7 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.step, .science-card, .stat').forEach((el, i) => {
   el.style.opacity = '0';
-  el.style.transform = 'translateY(24px)';
+  el.style.transform = 'translateY(16px)';
   el.style.transition = `opacity 0.6s ease ${i * 0.08}s, transform 0.6s ease ${i * 0.08}s`;
   observer.observe(el);
 });
