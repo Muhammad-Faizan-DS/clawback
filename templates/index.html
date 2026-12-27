@@ -6,25 +6,24 @@
 <title>Clawback — Consumer Complaint Tool</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
 </head>
 <body>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="/" class="logo">
-      <span class="logo-text">Clawback</span>
-    </a>
-    <div class="nav-links">
-      <a href="#how">How it works</a>
-      <a href="#method">Method</a>
+<div class="nav-wrap">
+  <nav class="nav">
+    <a href="/" class="logo">Clawback</a>
+    <div class="nav-right">
+      <a href="#how" class="nav-link">How it works</a>
+      <a href="#method" class="nav-link">Method</a>
+      <a href="/app" class="btn btn-accent">Start analyzing</a>
     </div>
-    <a href="/app" class="btn btn-primary nav-cta">Try it free</a>
-  </div>
-</nav>
+  </nav>
+</div>
 
 <section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
   <div class="hero-inner">
     <div class="hero-text">
       <h1 class="hero-title">
@@ -34,8 +33,8 @@
       <p class="hero-subtitle">
         Describe what went wrong. Clawback scores your odds of getting money back and writes a formal complaint letter using language patterns from 100,000 real CFPB outcomes.
       </p>
-      <div class="hero-cta">
-        <a href="/app" class="btn btn-primary btn-large">Analyze my complaint</a>
+      <div class="hero-actions">
+        <a href="/app" class="btn btn-accent btn-large">Analyze my complaint</a>
         <a href="#how" class="hero-link">How it works</a>
       </div>
     </div>
@@ -139,7 +138,7 @@
   <div class="cta-inner">
     <h2 class="cta-title">Ready to get your money back?</h2>
     <p class="cta-subtitle">Takes about 60 seconds. No sign-up required.</p>
-    <a href="/app" class="btn btn-primary btn-large">Analyze my complaint</a>
+    <a href="/app" class="btn btn-accent btn-large">Analyze my complaint</a>
   </div>
 </section>
 
