@@ -12,36 +12,24 @@
 </head>
 <body>
 
-<div class="bg-grid"></div>
-<div class="bg-glow bg-glow-1"></div>
-<div class="bg-glow bg-glow-2"></div>
-<div class="bg-noise"></div>
-
 <nav class="nav">
   <div class="nav-inner">
     <a href="/" class="logo">
-      <span class="logo-mark">↺</span>
       <span class="logo-text">Clawback</span>
     </a>
-    <a href="/" class="btn btn-ghost nav-cta">← Back to home</a>
+    <a href="/" class="btn btn-ghost nav-cta">Back to home</a>
   </div>
 </nav>
 
 <main class="app-main">
 
-  <!-- INPUT SECTION -->
   <section class="app-hero">
     <div class="app-hero-inner">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        AI-powered analysis · 60 seconds
-      </div>
       <h1 class="app-title">
-        Tell us what happened.<br>
-        <span class="hero-italic">We'll handle the rest.</span>
+        Describe what happened.
       </h1>
       <p class="app-subtitle">
-        Describe your situation in plain English. Our ML models will analyze your complaint and generate a formal complaint letter.
+        Plain English is fine. We'll classify the complaint, score your odds of a refund, and write a formal letter.
       </p>
     </div>
   </section>
@@ -76,24 +64,21 @@
           ></textarea>
           <div class="field-hint">
             <span id="char-count">0</span> characters
-            <span class="hint-tip">· Tip: Mention dollar amounts, dates, and any prior attempts to resolve</span>
+            <span class="hint-tip">· Mention dollar amounts, dates, and any prior attempts to resolve</span>
           </div>
         </div>
 
         <button id="analyze-btn" class="btn btn-primary btn-xl analyze-btn">
           <span class="btn-text">Analyze my complaint</span>
-          <span class="btn-arrow">→</span>
           <span class="btn-spinner"></span>
         </button>
       </div>
     </div>
   </section>
 
-  <!-- RESULTS SECTION -->
   <section class="results-section" id="results" style="display: none;">
     <div class="app-container">
 
-      <!-- The big success score -->
       <div class="results-card score-card">
         <div class="score-header">
           <div>
@@ -136,7 +121,6 @@
       </div>
 
       <div class="results-grid">
-        <!-- Company info -->
         <div class="results-card" id="company-card">
           <div class="card-eyebrow">Company track record</div>
           <div id="company-content">
@@ -144,16 +128,13 @@
           </div>
         </div>
 
-        <!-- Feature analysis -->
         <div class="results-card">
           <div class="card-eyebrow">Your complaint scored on</div>
           <div class="features-grid" id="features-grid">
-            <!-- populated by JS -->
           </div>
         </div>
       </div>
 
-      <!-- Pattern analysis -->
       <div class="results-card patterns-card">
         <div class="card-eyebrow">Pattern analysis</div>
         <div class="patterns-grid">
@@ -163,7 +144,6 @@
               Winning phrases you used
             </div>
             <div class="patterns-list" id="patterns-present">
-              <!-- populated by JS -->
             </div>
           </div>
           <div>
@@ -172,31 +152,28 @@
               Add these to boost your odds
             </div>
             <div class="patterns-list" id="patterns-suggested">
-              <!-- populated by JS -->
             </div>
           </div>
         </div>
       </div>
 
-      <!-- The generated letter -->
       <div class="results-card letter-card">
         <div class="card-header-row">
           <div>
-            <div class="card-eyebrow">Your AI-generated complaint letter</div>
-            <div class="card-title">Optimized using patterns from successful complaints</div>
+            <div class="card-eyebrow">Your complaint letter</div>
+            <div class="card-title">Shaped by patterns from successful complaints</div>
           </div>
           <button id="copy-btn" class="btn btn-ghost copy-btn">
             Copy letter
           </button>
         </div>
         <div class="letter-output" id="letter-output">
-          <!-- populated by JS -->
         </div>
       </div>
 
       <div class="restart-row">
         <button id="restart-btn" class="btn btn-ghost btn-large">
-          ← Analyze another complaint
+          Analyze another complaint
         </button>
       </div>
 
